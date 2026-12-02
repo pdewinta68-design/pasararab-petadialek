@@ -1,17 +1,51 @@
 <!doctype html>
 <html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f7f2e8" />
-    <meta name="description" content="Belajar bahasa Arab melalui simulasi Pasar Arab dan Peta Dialek interaktif." />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />\n    <title>Souq & Lahjah — Belajar Bahasa Arab</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#153b34">
+<title>Souq &amp; Lahjah</title>
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header><div><strong>Souq &amp; Lahjah</strong><p>Laboratorium Bahasa Arab</p></div><output id="xp">0 XP</output></header>
+<main>
+<nav aria-label="Modul pembelajaran">
+<button id="market-tab" aria-pressed="true" aria-controls="market">Pasar Arab</button>
+<button id="dialect-tab" aria-pressed="false" aria-controls="dialect">Peta Dialek</button>
+</nav>
+<section id="market">
+<h1>Pasar Arab <span lang="ar">السوق</span></h1>
+<div class="layout"><article>
+<h2>Pilih barang</h2>
+<label>Kategori <select id="category"><option>Semua</option><option>Makanan</option><option>Minuman</option><option>Perlengkapan</option></select></label>
+<div id="products" class="grid"></div>
+</article><article>
+<h2>Keranjang</h2><div id="basket"></div>
+<p><strong id="total">Total 0 SAR</strong></p>
+<button id="deal">Tawar 10%</button> <button id="checkout">Selesaikan transaksi</button>
+<p role="status" id="transaction"></p>
+</article></div>
+<article>
+<h2>Latihan percakapan</h2>
+<label>Peran Anda <select id="role"><option value="buyer">Pembeli</option><option value="seller">Penjual</option></select></label>
+<div id="dialogue"></div>
+<button id="record">Mulai merekam</button>
+<audio id="playback" controls hidden></audio>
+<p id="record-status" role="status"></p>
+</article>
+</section>
+<section id="dialect" hidden>
+<h1>Peta Dialek <span lang="ar">اللهجات</span></h1>
+<article><h2>Wilayah dialek</h2><p>Skema wilayah pembelajaran. Setiap wilayah memiliki variasi lokal.</p>
+<div id="regions" class="regions"></div><div id="region"></div></article>
+<article><h2>Kuis tebak dialek</h2>
+<p id="quiz-counter"></p><p class="arabic" id="question" lang="ar" dir="rtl"></p>
+<div id="answers"></div><p id="feedback" role="status"></p><button id="next" hidden></button>
+</article>
+</section>
+<p id="audio-status" role="status"></p>
+</main>
+</body>
 </html>

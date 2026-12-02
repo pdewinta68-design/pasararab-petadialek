@@ -1,0 +1,26 @@
+:root { color-scheme: light; font-family: system-ui,sans-serif; color: #182d28; background: #f6f2e9; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+header { background: #153b34; color: #fff; padding: 1.2rem max(1rem,calc((100vw - 68rem)/2)); display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+header strong { font-family: Georgia,serif; font-size: 1.6rem; }
+header p { margin: .25rem 0 0; color: #dcebe2; }
+output { white-space: nowrap; background: #e8cf93; color: #253329; padding: .5rem .8rem; border-radius: 1rem; font-weight: 700; }
+main { max-width: 70rem; padding: 1.5rem 1rem; margin: auto; }
+nav, #answers { display: flex; flex-wrap: wrap; gap: .5rem; }
+h1 { font-family: Georgia,serif; font-size: clamp(1.9rem,5vw,3rem); }
+h1 span { color: #356858; margin-inline-start: .4rem; }
+h2 { margin-top: 0; font-size: 1.25rem; }
+article { background: #fffdfa; border: 1px solid #ded8ca; border-radius: 1rem; padding: 1.15rem; margin-bottom: 1rem; }
+.layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1rem; }
+.grid, .regions { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,9rem),1fr)); gap: .65rem; margin: 1rem 0; }
+.regions { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.card { padding: .75rem; border-radius: .65rem; background: #eef4ee; display: grid; gap: .35rem; justify-items: start; }
+button, select { font: inherit; min-height: 2.5rem; border: 1px solid #859b90; border-radius: .5rem; background: #fff; color: #182d28; padding: .35rem .65rem; }
+button { cursor: pointer; }
+button[aria-pressed=true], #checkout, #next { background: #215848; color: white; }
+button:disabled { opacity: .62; cursor: default; }
+:focus-visible { outline: 3px solid #a06516; outline-offset: 3px; }
+.arabic { font-size: 1.4rem; }
+.basket-row, .line { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; margin: .55rem 0; }
+audio { max-width: 100%; vertical-align: middle; margin: .5rem 0; }
+@media (max-width: 42rem) { .layout { grid-template-columns: 1fr; gap: 0; } .regions { grid-template-columns: repeat(2,minmax(0,1fr)); } }
